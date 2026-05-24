@@ -1,0 +1,64 @@
+﻿@page
+@model Practica_5_libreria_JorgeV.Pages.Librerias.CreateModel
+
+        @{
+        ViewData["Title"] = "Create";
+        }
+        
+        <h1>Create</h1>
+        
+    <h4>Libreria</h4>
+    <hr />
+    <div class="row">
+    <div class="col-md-4">
+    <form method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <span class="text-danger">*</span>
+                <label asp-for="Libreria.Titulo" class="control-label"></label>
+                <input asp-for="Libreria.Titulo" class="form-control" aria-required="true"/>
+                <span asp-validation-for="Libreria.Titulo" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <span class="text-danger">*</span>
+                <label asp-for="Libreria.Autor" class="control-label"></label>
+                <input asp-for="Libreria.Autor" class="form-control" aria-required="true"/>
+                <span asp-validation-for="Libreria.Autor" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <span class="text-danger">*</span>
+                <label asp-for="Libreria.Editorial" class="control-label"></label>
+                <input asp-for="Libreria.Editorial" class="form-control" aria-required="true"/>
+                <span asp-validation-for="Libreria.Editorial" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <span class="text-danger">*</span>
+                <label asp-for="Libreria.Precio" class="control-label"></label>
+                <input asp-for="Libreria.Precio" class="form-control" aria-required="true"/>
+                <span asp-validation-for="Libreria.Precio" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <span class="text-danger">*</span>
+                <label asp-for="Libreria.Stock" class="control-label"></label>
+                <input asp-for="Libreria.Stock" class="form-control" aria-required="true"/>
+                <span asp-validation-for="Libreria.Stock" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Libreria.Categoria" class="control-label"></label>
+                <input asp-for="Libreria.Categoria" class="form-control" />
+                <span asp-validation-for="Libreria.Categoria" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-page="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

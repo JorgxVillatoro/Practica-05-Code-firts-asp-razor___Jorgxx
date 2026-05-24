@@ -1,0 +1,66 @@
+﻿@page
+@model Practica_5_libreria_JorgeV.Pages.Librerias.IndexModel
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-page="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Libreria[0].Titulo)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Libreria[0].Autor)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Libreria[0].Editorial)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Libreria[0].Precio)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Libreria[0].Stock)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Libreria[0].Categoria)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model.Libreria) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Titulo)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Autor)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Editorial)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Precio)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Stock)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Categoria)
+            </td>
+            <td>
+                <a asp-page="./Edit" asp-route-id="@item.Id">Edit</a> |
+                <a asp-page="./Details" asp-route-id="@item.Id">Details</a> |
+                <a asp-page="./Delete" asp-route-id="@item.Id">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
